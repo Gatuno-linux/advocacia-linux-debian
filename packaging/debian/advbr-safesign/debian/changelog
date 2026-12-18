@@ -7,4 +7,10 @@ advbr-safesign (20261203-1) unstable; urgency=medium
   * dh_strip/dh_shlibdeps/dh_makeshlibs desativados (paridade com
     options=!strip do PKGBUILD; driver proprietário sem shlibs).
 
+  * Revisão pré-publicação (auditoria com objdump no binário): adicionados
+    libgdbm-compat4 | libgdbm-compat4t64 (libgdbm_compat.so.4 é DT_NEEDED real
+    e no Debian é pacote separado de libgdbm6), libstdc++6 (gcc-libs do Arch
+    fornecia libgcc_s E libstdc++) e libc6 (>= 2.38) — a maior GLIBC exigida
+    medida é 2.38; Debian 12/Ubuntu 22.04 ficam de fora. libssl3 ganhou a
+    alternativa libssl3t64. NOTICE reescrito (MIT no fork); SHA256SUMS regerado.
  -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

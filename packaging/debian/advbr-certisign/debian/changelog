@@ -4,4 +4,8 @@ advbr-certisign (20261203-1) unstable; urgency=medium
   * Payload proprietário verificado por SHA256SUMS versionado.
   * dh_strip/dh_shlibdeps/dh_makeshlibs desativados (paridade com !strip).
 
+  * Revisão pré-publicação: alternativas libglib2.0-0t64 e libgtk-3-0t64;
+    descrição corrigida (binário em /usr/lib, link de compatibilidade em /opt,
+    exceção deliberada documentada em docs/debian.md §7). NOTICE reescrito
+    (MIT no fork); SHA256SUMS regerado.
  -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

@@ -1,5 +1,12 @@
 # Certisign WebSigner e SafeSign
 
+> **Nota do fork Debian:** documento herdado do projeto Arch; as versões de
+> pacote citadas (ex.: `advbr-safesign 20261203-3`) são as do empacotamento
+> Arch. No fork Debian o pacote é `advbr-safesign 20261203-1` (Debian 13+/
+> Ubuntu 24.04+; ver `docs/debian.md` §6). Os caminhos de driver e o
+> procedimento de configuração são os mesmos.
+
+
 A extensão **Certisign WebSigner 2.17.7** tem duas formas de localizar o
 SafeSign:
 

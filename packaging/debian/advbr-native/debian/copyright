@@ -1,8 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: advbr-native
-Source: projeto local, não publicado
+Source: https://github.com/Gatuno-linux/advocacia-linux-debian
 
 Files: *
 Copyright: 2026 Gatuno-linux
-License: LicenseRef-Proprietary-Vendor
- Metapacote local. Ver NOTICE instalado em /usr/share/doc/advbr-native/NOTICE.
+License: MIT
+ Metapacote de código próprio, sob a MIT License (ver LICENSE na raiz do
+ projeto). Os componentes proprietários referenciados pelas dependências são
+ empacotados separadamente, apenas localmente, sob os termos dos fabricantes.

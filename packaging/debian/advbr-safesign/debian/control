@@ -8,11 +8,18 @@ Rules-Requires-Root: no
 
 Package: advbr-safesign
 Architecture: amd64
-Depends: ${misc:Depends}, libc6, libgdbm6, libssl3, libpcsclite1, libgcc-s1
+Depends: ${misc:Depends}, libc6 (>= 2.38), libgdbm6 | libgdbm6t64, libgdbm-compat4 | libgdbm-compat4t64, libssl3 | libssl3t64, libpcsclite1, libgcc-s1, libstdc++6
 Recommends: p11-kit
-Description: SafeSign (libaetpkss.so) do fornecedor empacotado localmente para o p11-kit do Debian
- Componente proprietário empacotado localmente a partir de cópia obtida pelo
- instalador oficial do AdvBr. NÃO é redistribuído pelo projeto.
+Description: SafeSign (libaetpkss.so) do fornecedor empacotado localmente para o p11-kit
+ Componente proprietário empacotado apenas localmente, a partir de cópia
+ obtida pelo instalador oficial do AdvBr. NÃO é versionado nem redistribuído
+ pelo projeto.
  .
- Dependências mapeadas do Arch: glibc->libc6, gdbm->libgdbm6,
- libcrypto.so=3-64->libssl3, pcsclite->libpcsclite1, gcc-libs->libgcc-s1.
+ Dependências derivadas do DT_NEEDED real do binário (objdump -p) e não só do
+ PKGBUILD Arch: libgdbm_compat.so.4 (pacote separado no Debian), libstdc++.so.6
+ (gcc-libs do Arch = libgcc-s1 + libstdc++6 no Debian) e GLIBC_2.38 máxima —
+ por isso libc6 (>= 2.38): Debian 12 (glibc 2.36) e Ubuntu 22.04 (2.35) NÃO
+ carregam esta biblioteca. Alvos: Debian 13+ / Ubuntu 24.04+.
+ .
+ Alternativas "| nome | nomet64" cobrem as releases com e sem a transição
+ 64-bit time_t (Debian 12/13, Ubuntu 22.04/24.04).

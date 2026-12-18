@@ -4,7 +4,7 @@ set -e
 case "$1" in
     configure)
         echo 'Verifique advbrctl doctor e advbrctl check-native.'
-        echo 'Manifestos do usuário podem prevalecer. Consulte docs/migration.md antes de trocar o destino.'
+        echo 'Manifestos do usuário podem prevalecer; ver /usr/share/doc/advbr-websigner/docs/migration.md.'
         echo 'Nota Debian: advbrctl check-packages ainda exige pacman (portabilidade pendente, ver docs/debian.md).'
         ;;
 esac

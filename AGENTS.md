@@ -44,7 +44,7 @@ Firefox ──(stdio: 4 bytes LE + JSON)──> advbr-websigner (cliente)
   payload de cada componente. Payload do fornecedor vem de
   `scripts/stage-vendor.sh` para `vendor/` (fora do Git); as árvores de build
   são preparadas por `scripts/prepare-debian.py` em diretório FORA do repo.
-- `tests/` — `unittest` puro, sem rede, sem PIN, sem token. 276 testes;
+- `tests/` — `unittest` puro, sem rede, sem PIN, sem token. 275 testes;
   `tests/regression/` cobre cada item da auditoria (A1–A5, M1–M5, B1) e as
   regressões de diagnóstico/SafeSign/Firefox desta finalização.
 - Daemons persistentes: `s.sock`/`c.sock` para o navegador, `ctl.sock` ou `cert-ctl.sock` para
@@ -59,7 +59,7 @@ Firefox ──(stdio: 4 bytes LE + JSON)──> advbr-websigner (cliente)
    em `advbr_indeterminate` para o cliente decidir. Repetição automática só para
    operações comprovadamente idempotentes (`getVersion`, `getInfo`).
 3. **stdout é do protocolo.** Nenhum diagnóstico em stdout do Native Messaging;
-   logs sanitizados em stderr via `diagnostics`/`errors`, sem caminho de usuário,
+   logs sanitizados em stderr via `diag`/`errors`, sem caminho de usuário,
    sem payload.
 4. **Nada de root.** O daemon é de usuário. `dpkg-buildpackage` nunca como root.
 5. **Componente proprietário não se redistribui.** SafeSign, Softplan/Lacuna e
@@ -81,7 +81,7 @@ python3 scripts/prepare-debian.py ~/advocacia-build      # prepara árvores .deb
 ./scripts/run-tests.sh -k daemon      # só o que casa com o padrão
 python3 -B -m py_compile src/advbr_websigner/*.py bin/advbr-websigner bin/advbrctl
 bash -n reapply.sh && shellcheck reapply.sh scripts/*.sh
-<ver layouts em docs/tests.md>
+layouts de teste em docs/tests.md
 ```
 
 - Cache de bytecode **fora da árvore**: `PYTHONPYCACHEPREFIX=/tmp/…` (já é o
@@ -136,5 +136,8 @@ bash -n reapply.sh && shellcheck reapply.sh scripts/*.sh
   `reapply.sh` só grava o manifesto com `--manifest` (sem ele, nem toca).
 - **Não** trate pacote construído como prova de assinatura, nem `lsusb` como
   prova de token funcional: isso é **NÃO VERIFICADO** até teste real.
-- **Faça** commit pequeno e coerente por assunto; sem push (o projeto não tem
-  repositório remoto e não deve ter sem decisão do dono).
+- **Faça** commit pequeno e coerente por assunto. O remoto é público:
+  `https://github.com/Gatuno-linux/advocacia-linux-debian` (push autorizado
+  pelo dono em 2026-12-18). Código próprio sob MIT (LICENSE); componentes
+  proprietários nunca vão para o remoto — o `prepare-debian.py` reprova
+  payload versionado antes de qualquer preparação.

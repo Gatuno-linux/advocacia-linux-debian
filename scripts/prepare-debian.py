@@ -10,8 +10,14 @@ gera tarballs orig determinísticos e verifica SHA-256.
 
 O resultado em <dest> é, para cada pacote:
 
-    <pkg>_<versao-origin>.orig.tar.xz   tarball orig determinístico
-    <pkg>-<versao-origin>/              árvore de build (fonte + debian/)
+    <pkg>_<upstream-version>.orig.tar.xz   tarball orig determinístico
+    <pkg>-<upstream-version>/              árvore de build (fonte + debian/)
+
+A fonte do pacote principal vem de `git archive <ref>`: alterações não
+commitadas FAZEM A PREPARAÇÃO FALHAR (fail closed) — o tarball orig deve ser
+gerado de um commit limpo. `vendor/` é a única exceção local, por ser
+gitignored. Antes de montar qualquer árvore, o script reprova se
+`git ls-files` contiver payload proibido (vendor/, binários, .deb, orig).
 
 A construção acontece DEPOIS, em máquina Debian/Ubuntu (esta estação
 CachyOS não tem dpkg/debhelper):
@@ -54,6 +60,11 @@ PRUNE = [
     "dist",
     ".gitignore",
     "packaging",
+    # Defesa em profundidade na raiz: se um payload for commitado por acidente,
+    # ainda assim não entra no tarball. integrations/components/ NÃO é afetado.
+    "vendor",
+    "components",
+    "pkg",
     "docs/AUDIT_HANDOFF.md",
     "docs/AUDIT_HANDOFF_2.0.1.md",
     "docs/AUDIT_HANDOFF_2.1.0.md",
@@ -106,6 +117,25 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+FORBIDDEN_TRACKED = re.compile(
+    r"^(vendor|components|pkg)/|\.(so(\.[0-9]+)*|dll|exe|msi|deb)$|\.orig\.tar\.[A-Za-z0-9]+$")
+
+
+def check_no_forbidden_tracked() -> None:
+    """Reprova payload proprietário ou artefato versionado por acidente.
+
+    Defesa em profundidade: .gitignore não protege arquivo já tracked, e o
+    tarball orig vem de git archive (só tracked). Padrões ancorados na raiz
+    para não casar com integrations/components/*.json, que é fonte legítima.
+    """
+    result = subprocess.run(["git", "-C", str(ROOT), "ls-files"],
+                            check=True, capture_output=True, text=True)
+    bad = [line for line in result.stdout.splitlines() if FORBIDDEN_TRACKED.search(line)]
+    if bad:
+        fail("arquivos proibidos versionados (remova do Git antes de preparar):\n  "
+             + "\n  ".join(bad))
+
+
 def changelog_version(pkg: str) -> str:
     """Versão Debian completa (ex.: 2.1.0-1) a partir do debian/changelog."""
     first = (PACKAGING / pkg / "debian" / "changelog").read_text().splitlines()[0]
@@ -122,7 +152,9 @@ def upstream_version(debian_version: str) -> str:
 def deterministic_tar_xz(tree: Path, prefix: str) -> bytes:
     """Tar+xz determinístico: metadados zerados, ordem fixa, donos 0.
 
-    O hash depende só do CONTEÚDO, não do instante nem do dono dos arquivos.
+    O hash depende do conteúdo E dos modos (permissões), não do instante nem
+    do dono. Os SHA256SUMS dos componentes cobrem só o conteúdo: o modo é
+    fixado na origem por stage-vendor.sh (755 binários, 644 demais).
     """
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w") as tar:
@@ -182,7 +214,10 @@ def git_archive_tree(ref: str, dest: Path) -> None:
     if ref == "HEAD" and subprocess.run(
         ["git", "-C", str(ROOT), "status", "--porcelain"],
         capture_output=True, text=True).stdout.strip():
-        print("aviso: há alterações não commitadas; o tarball usa o commit HEAD", file=sys.stderr)
+        fail("há alterações não commitadas na árvore; o tarball orig deve ser "
+             "gerado de um commit limpo. Commite as mudanças (ou use "
+             "--ref <commit>) e rode de novo. vendor/ é gitignored e não "
+             "afeta esta verificação.")
     result = subprocess.run(
         ["git", "-C", str(ROOT), "archive", "--format=tar", ref],
         check=True, capture_output=True)
@@ -236,9 +271,15 @@ def prepare_main(dest: Path, ref: str) -> Path:
         fail(f"{pin.relative_to(ROOT)} ausente; rode primeiro:\n"
              "  python3 scripts/prepare-debian.py --register-orig-hash\n"
              "e commite o arquivo após revisar a fonte.")
-    expected, _name = pin.read_text().split()
+    parts = pin.read_text().split()
+    if len(parts) != 2 or not re.fullmatch(r"[0-9a-f]{64}", parts[0]):
+        fail(f"{pin.relative_to(ROOT)} malformado; rode --register-orig-hash de novo")
+    expected, pinned_name = parts
     with tempfile.TemporaryDirectory() as tmp:
         data, version, name = build_main_orig(ref, Path(tmp))
+    if pinned_name != name:
+        fail(f"orig.sha256 está pinado para {pinned_name}, mas a fonte gera {name}; "
+             "rode --register-orig-hash após revisar a mudança de versão")
     digest = hashlib.sha256(data).hexdigest()
     if digest != expected:
         fail(f"SHA-256 do tarball orig diverge do pinado em orig.sha256:\n"
@@ -314,6 +355,7 @@ def main() -> None:
     parser.add_argument("--register-orig-hash", action="store_true",
                         help="regrava packaging/debian/advbr-websigner/orig.sha256 a partir de --ref")
     args = parser.parse_args()
+    check_no_forbidden_tracked()
 
     if args.register_orig_hash:
         register_orig_hash(args.ref)

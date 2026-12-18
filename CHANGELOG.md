@@ -4,6 +4,49 @@ Formato: versão, data, o que mudou e por quê. Só entra aqui o que foi
 **executado e verificado** nesta árvore; o que ainda não foi verificado fica
 marcado como tal.
 
+## Auditoria pré-publicação e publicação — 2026-12-18 (repo público `advocacia-linux-debian`, MIT)
+
+- **Auditoria final com revisão independente** (subagente read-only) + verificação
+  factual com `objdump` nos binários de `vendor/`. Findings bloqueantes
+  confirmados e corrigidos; o que não foi aplicado está justificado abaixo.
+- **Dependências corrigidas por evidência (não por tradução do PKGBUILD):**
+  `libaetpkss.so` exige `libgdbm_compat.so.4` (→ `libgdbm-compat4|libgdbm-compat4t64`,
+  pacote separado no Debian) e `libstdc++.so.6` (→ `libstdc++6` em safesign e
+  softplan; `gcc-libs` do Arch fornecia libgcc_s E libstdc++). Alternativas
+  `nome|nomet64` para libssl3, libglib2.0-0, libgtk-3-0, libgdbm6.
+- **Matriz de releases corrigida:** a maior GLIBC exigida pelo SafeSign é
+  **2.38** (medida) → `libc6 (>= 2.38)` no `advbr-safesign`; conjunto completo
+  só em **Debian 13+ / Ubuntu 24.04+**. Debian 12/Ubuntu 22.04 foram removidos
+  da documentação como alvos.
+- **Endurecimento:** `prepare-debian.py` agora falha (fail closed) com árvore
+  Git suja, reprova payload versionado via `git ls-files`, valida formato e
+  nome do pin `orig.sha256`, e o PRUNE exclui `vendor/`/`components/`/`pkg/` da
+  raiz; loops dos `rules` com `set -e`; `stage-vendor.sh` com allowlist exata
+  de 8 arquivos em `res/`, recusa de symlinks e campo `origem` corrigido.
+- **Documentação:** tutoriais corrigidos (glob de build que casava com os
+  tarballs orig, instrução de primeiro registro de pin que já vem versionado,
+  referência errada de etapa de migração); docs instalados com curadoria e
+  subdiretório `docs/` preservado; notas de topo em `docs/components.md` e
+  `docs/certisign-safesign.md` (herdados do Arch); fatos do AGENTS.md
+  atualizados (275 testes, módulo `diag`).
+- **Licença:** **MIT** definida pelo autor para o código próprio; `LICENSE`
+  adicionado, `NOTICE` reescrito (sem a contradição "nunca empacotado" — agora
+  "empacotado apenas localmente, sem redistribuição") e `debian/copyright` do
+  pacote principal e do metapacote sob MIT. SHA256SUMS dos 4 componentes
+  regerados por causa do NOTICE novo.
+- **Não aplicado, com justificativa:** migração de `/pkcs11` e `/opt` para
+  caminhos conformes (são exceções deliberadas de compatibilidade, sem evidência
+  de consumidores — documentadas em docs/debian.md §7); reescrita integral dos
+  docs herdados do Arch (notas de topo em vez de reescrita); limpeza de
+  caminhos com `~` em docs herdados (não expõem usuário e o original já é público).
+- **Publicação:** repositório público
+  `https://github.com/Gatuno-linux/advocacia-linux-debian` (decisão do dono;
+  push autorizado). Build real de `.deb` continua **NÃO verificado** — não há
+  dpkg/debhelper nesta estação; pendência de validação em Debian 13/Ubuntu 24.04.
+- **Pendência menor:** o `vendor/MANIFEST.json` local (gitignored) tem o campo
+  `origem` gravado errado por uma versão antiga do `stage-vendor.sh`; o script
+  foi corrigido, e o manifesto pode ser regenerado a partir da origem real.
+
 ## Fork Debian "advocacia-linux" — 2026-12-18 (pacotes Debian 2.1.0-1 / 20261203-1 / 1-1)
 
 - **Origem:** cópia do advbr-websigner 2.1.0-5 (Arch) em

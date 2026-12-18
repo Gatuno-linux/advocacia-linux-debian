@@ -24,7 +24,7 @@ dist/
 *.orig.tar.*
 .debhelper/
 debhelper-build-stamp
-/build/
+pkg/
 
 # Artefatos locais de teste e diagnóstico
 /tmp/

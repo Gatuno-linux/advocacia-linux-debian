@@ -1,5 +1,11 @@
 # Componentes locais do Arch
 
+> **Nota do fork Debian:** este documento é herdado do projeto Arch e describe
+> o empacotamento Arch (`prepare-arch.py`, `.SRCINFO`, versões `*-3`/`*-2`).
+> No fork, o empacotamento é `packaging/debian/` com `scripts/prepare-debian.py`
+> e `SHA256SUMS`; versões e dependências Debian em `docs/debian.md`.
+
+
 Os três componentes são artefatos de terceiros. O Git contém receitas, manifestos e hashes, sem payloads proprietários. Os termos de redistribuição não foram encontrados. Não publique estes pacotes. O arquivo de fontes do host inclui os testes do mesmo commit.
 
 A entrada de scripts/prepare-arch.py pode ser um diretório privado fornecido pelo usuário. O layout esperado contém safesign/libaetpkss.so, softplan/websigner, certisign/certisign e certisign/res/ com sete Glade e cert.png. O script confere todos os hashes de .SRCINFO e makepkg valida de novo. scripts/stage-vendor.sh <origem> é uma opção de importação de uma árvore local. Para atualizar, revalidar a origem, os hashes das receitas e a tabela CERTISIGN_FILES. A data da receita identifica o conjunto local, não a versão upstream.

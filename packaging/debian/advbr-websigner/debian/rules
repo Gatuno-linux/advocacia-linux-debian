@@ -15,10 +15,11 @@ override_dh_auto_build:
 
 override_dh_auto_test:
 	# A suíte inteira roda aqui como no check() do PKGBUILD (B1): o pacote
-	# não sai se um teste falhar.
+	# não sai se um teste falhar. set -e dentro de cada loop impede que uma
+	# falha intermediária seja mascarada pelo sucesso da última iteração.
 	./scripts/run-tests.sh
-	for script in reapply.sh scripts/*.sh; do bash -n "$$script"; done
-	for manifesto in integrations/firefox/*.json; do \
+	set -e; for script in reapply.sh scripts/*.sh; do bash -n "$$script"; done
+	set -e; for manifesto in integrations/firefox/*.json; do \
 		python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$$manifesto"; \
 	done
 
@@ -50,10 +51,15 @@ override_dh_auto_install:
 	install -m 644 integrations/umbriel/window-rule.toml \
 		debian/advbr-websigner/usr/share/advbr-websigner/examples/umbriel-window-rule.toml
 
-	install -d debian/advbr-websigner/usr/share/doc/advbr-websigner
-	install -m 644 README.md SECURITY.md docs/*.md AGENTS.md \
+	# Documentação de usuário: README/SECURITY/NOTICE/LICENSE na raiz do
+	# diretório de doc e docs/*.md no subdiretório docs/, para que os links
+	# relativos "docs/<arquivo>.md" do README resolvam também no pacote.
+	# AGENTS.md e documentos internos de auditoria NÃO são instalados.
+	install -d debian/advbr-websigner/usr/share/doc/advbr-websigner/docs
+	install -m 644 README.md SECURITY.md NOTICE LICENSE \
 		debian/advbr-websigner/usr/share/doc/advbr-websigner/
-	install -m 644 NOTICE debian/advbr-websigner/usr/share/doc/advbr-websigner/NOTICE
+	install -m 644 docs/*.md \
+		debian/advbr-websigner/usr/share/doc/advbr-websigner/docs/
 
 override_dh_installsystemduser:
 	# Paridade com o PKGBUILD: as unidades de usuário NÃO são habilitadas

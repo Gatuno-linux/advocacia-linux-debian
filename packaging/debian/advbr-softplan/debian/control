@@ -8,13 +8,17 @@ Rules-Requires-Root: no
 
 Package: advbr-softplan
 Architecture: amd64
-Depends: ${misc:Depends}, libc6, zlib1g, libssl3, libx11-6, libfontconfig1, libfreetype6, libgcc-s1
+Depends: ${misc:Depends}, libc6, zlib1g, libssl3 | libssl3t64, libx11-6, libfontconfig1, libfreetype6, libgcc-s1, libstdc++6
 Description: Softplan Web Signer / Lacuna WebPKI (componente do fornecedor) empacotado localmente
- Componente proprietário empacotado localmente. NÃO é redistribuído.
+ Componente proprietário empacotado apenas localmente. NÃO é versionado nem
+ redistribuído pelo projeto.
  .
  Dependências mapeadas do Arch: glibc->libc6, zlib->zlib1g, openssl->libssl3,
  libx11->libx11-6, fontconfig->libfontconfig1, freetype2->libfreetype6,
- gcc-libs->libgcc-s1.
+ gcc-libs->libgcc-s1 + libstdc++6 (o DT_NEEDED do binário confirma
+ libstdc++.so.6; no Arch gcc-libs fornecia ambos). O binário exige no máximo
+ GLIBC_2.16; as demais libs (openssl/X11/fontconfig/freetype) são usadas em
+ runtime pelo .NET 8 embutido, como no pacote Arch.
  .
  No Debian, o .NET 8 embutido também exige DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
  e DOTNET_BUNDLE_EXTRACT_BASE_DIR gravável (ver docs/debian.md).

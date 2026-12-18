@@ -5,7 +5,7 @@ Maintainer: Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13), python3 (>= 3.11)
 Standards-Version: 4.6.2
 Rules-Requires-Root: no
-Homepage: https://github.com/Gatuno-linux/advbr-websigner
+Homepage: https://github.com/Gatuno-linux/advocacia-linux-debian
 
 Package: advbr-websigner
 Architecture: all
@@ -18,10 +18,14 @@ Description: Host de Native Messaging para o Softplan Web Signer (AdvBr) no Debi
  .
  Conteúdo é Python stdlib + JSON + shell: nenhum ELF próprio, por isso
  "Architecture: all". Os componentes proprietários (SafeSign, Softplan/Lacuna
- e Certisign) NÃO são redistribuídos: vêm dos pacotes advbr-safesign,
- advbr-softplan e advbr-certisign, montados localmente a partir do instalador
- oficial do AdvBr.
+ e Certisign) NÃO são versionados nem redistribuídos: vêm dos pacotes
+ advbr-safesign, advbr-softplan e advbr-certisign, montados apenas localmente
+ a partir do instalador oficial do AdvBr.
  .
  Dependências mapeadas do Arch: xorg-xwayland->xwayland, libx11->libx11-6,
  pcsclite->pcscd, xorg-xauth->xauth. "umbriel" não existe no Debian: o
- controle de janela usa o fallback documentado em docs/debian.md.
+ controle de janela usa a contingência documentada em docs/debian.md.
+ .
+ Código próprio sob MIT License (ver LICENSE e debian/copyright).
+ ATENÇÃO: o componente SafeSign exige GLIBC_2.38 — o conjunto completo só
+ roda em Debian 13+ / Ubuntu 24.04+ (ver docs/debian.md).
