@@ -1,0 +1,31 @@
+[Unit]
+Description=advbr-websigner — sessão do Softplan Web Signer (usuário)
+Documentation=file:///usr/share/doc/advbr-websigner/README.md
+Requires=advbr-websigner.socket
+After=advbr-websigner.socket
+
+[Service]
+Type=exec
+# Não roda como root: é daemon de sessão, com socket privado do usuário.
+ExecStart=/usr/bin/advbr-websigner --daemon
+# O daemon encerra sozinho por inatividade ou quando o Firefox sai; a unidade
+# não deve reiniciar em laço depois de um encerramento normal.
+Restart=no
+# Um cliente do navegador pode ficar conectado por horas sem falar nada.
+TimeoutStopSec=20
+# Encerramento gracioso: SIGTERM entra pela mesma via do advbrctl shutdown.
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+StateDirectory=advbr-websigner
+StateDirectoryMode=0700
+ReadWritePaths=%t
+RestrictAddressFamilies=AF_UNIX
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=default.target

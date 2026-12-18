@@ -1,0 +1,35 @@
+#!/usr/bin/python3 -I
+"""Entrada Certisign. Preserva o protocolo stdio do fabricante."""
+import os
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / ("src" if (root / "src/advbr_websigner").is_dir() else "lib/advbr-websigner")))
+from advbr_websigner.backend import choose_backend, clean_env
+from advbr_websigner.errors import BackendNotConfigured
+from advbr_websigner.paths import find_components_dir
+
+
+def main():
+    args = sys.argv[1:]
+    if os.geteuid() == 0 or (args and (len(args) != 2 or
+            Path(args[0]).name != "br.com.certisign.websigner.json" or
+            args[1] != "websigner@certisign.com.br")):
+        return 2
+    try:
+        backend = choose_backend(None, find_components_dir(), "certisign")
+        env = clean_env()
+        env.update(backend.env())
+        command = backend.argv(args, None)
+        # Firefox conecta o fornecedor diretamente. Não reinterpretar mensagens
+        # do Certisign como comandos Lacuna e nunca repetir uma entrega.
+        with open(os.devnull, "wb") as sink:
+            os.dup2(sink.fileno(), 2)
+        os.execvpe(command[0], command, env)
+    except (OSError, BackendNotConfigured):
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,20 @@
+advbr-websigner (2.1.0-1) unstable; urgency=medium
+
+  * Pacote Debian inicial, baseado no advbr-websigner 2.1.0-5 do Arch Linux
+    (código-fonte idêntico; apenas o empacotamento muda).
+  * Dependências mapeadas Arch->Debian: python->python3 (>= 3.11),
+    xorg-xwayland->xwayland, libx11->libx11-6, pcsclite->pcscd,
+    xorg-xauth->xauth. p11-kit e ccid mantidos como Recommends.
+  * "umbriel" não existe no Debian: controle de janela do Xwayland dedicado
+    usa o fallback (compositor "none" + mini-WM Xlib), documentado em
+    docs/debian.md.
+  * check() do PKGBUILD virou override_dh_auto_test: suíte completa
+    (scripts/run-tests.sh), bash -n nos scripts e validação de JSON dos
+    manifestos rodam antes de gerar o .deb.
+  * NOTICE instalado em /usr/share/doc/advbr-websigner/ (convenção Debian;
+    no Arch ia para /usr/share/licenses/).
+  * PENDENTE (fora do escopo deste fork): ctl.py, migration.py e
+    package_sets.py ainda chamam pacman; a portabilidade para
+    dpkg-query/dpkg-deb está documentada em docs/debian.md.
+
+ -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

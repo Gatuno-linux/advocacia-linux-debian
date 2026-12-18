@@ -1,0 +1,9 @@
+{
+  "name": "br.com.certisign.websigner",
+  "description": "PKI Connector",
+  "path": "/usr/bin/advbr-certisign",
+  "type": "stdio",
+  "allowed_extensions": [
+    "websigner@certisign.com.br"
+  ]
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Socket da sessão do advbr-websigner (Softplan Web Signer)
+Documentation=file:///usr/share/doc/advbr-websigner/README.md
+
+[Socket]
+# Mesmo caminho que o daemon usa por padrão:
+#   $XDG_RUNTIME_DIR/advbr-websigner-<uid>/s.sock
+# %t = diretório de runtime do usuário; %U = UID do usuário da unidade.
+ListenStream=%t/advbr-websigner-%U/s.sock
+DirectoryMode=0700
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

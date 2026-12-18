@@ -1,0 +1,9 @@
+{
+  "name": "websigner",
+  "vendor": "Softplan",
+  "version": null,
+  "executable": "/usr/lib/advbr/components/websigner/bin/websigner",
+  "resources": null,
+  "protocol": "lacuna-webpki",
+  "license": "proprietary-vendor"
+}

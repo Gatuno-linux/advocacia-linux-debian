@@ -1,0 +1,6 @@
+# Variante de usuário, para uso sem instalar pacote: aponta para a biblioteca
+# nativa do SafeSign. Copie este arquivo para
+# ~/.config/pkcs11/modules/advbr-safesign.module e ajuste o caminho.
+module: /usr/lib/advbr/safesign/libaetpkss.so
+critical: no
+disable-in: gsd-smartcard, gnome-software, gvfsd-http, csd-smartcard, gnome-shell, gnome-keyring-daemon, brave, brave-browser, brave-origin

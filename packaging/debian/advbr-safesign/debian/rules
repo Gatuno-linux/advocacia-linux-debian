@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+# rules do advbr-safesign (Debian) — espelha o package() do PKGBUILD Arch.
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -D -m 755 libaetpkss.so \
+		debian/advbr-safesign/usr/lib/advbr/safesign/libaetpkss.so
+	# Compatibilidade: software que carrega /usr/lib/libaetpkss.so por nome
+	# continua achando o driver. Os links são do pacote, não resíduos.
+	install -d debian/advbr-safesign/pkcs11
+	ln -s ../usr/lib/advbr/safesign/libaetpkss.so \
+		debian/advbr-safesign/pkcs11/adv-br.so
+	ln -s advbr/safesign/libaetpkss.so \
+		debian/advbr-safesign/usr/lib/libaetpkss.so
+	# O Certisign WebSigner usa o SONAME da SafeSign na opção AET.
+	ln -s advbr/safesign/libaetpkss.so \
+		debian/advbr-safesign/usr/lib/libaetpkss.so.3
+	test debian/advbr-safesign/usr/lib/libaetpkss.so.3 -ef \
+		debian/advbr-safesign/usr/lib/libaetpkss.so
+	install -D -m 644 advbr-safesign.module \
+		debian/advbr-safesign/etc/pkcs11/modules/advbr-safesign.module
+	install -D -m 644 NOTICE \
+		debian/advbr-safesign/usr/share/doc/advbr-safesign/NOTICE
+
+override_dh_strip:
+	# Paridade com options=(!strip): o binário do fornecedor não é modificado.
+
+override_dh_shlibdeps:
+	# Driver proprietário sem shlibs; dependências declaradas à mão no control.
+
+override_dh_makeshlibs:
+	# Idem: nada de gerar shlibs para libaetpkss.so.

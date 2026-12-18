@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Lançador do host Native Messaging do advbr-websigner.
+
+Este arquivo é o que o Firefox executa (campo ``path`` do manifesto). Ele só
+localiza o pacote ``advbr_websigner`` e chama o ``main`` — nada de lógica aqui,
+para que o mesmo arquivo sirva a três layouts:
+
+``/usr/bin/advbr-websigner``          -> ``/usr/lib/advbr-websigner``
+``~/.local/bin/advbr-websigner``      -> ``~/.local/lib/advbr-websigner``
+``<repo>/bin/advbr-websigner``        -> ``<repo>/src``
+
+``ADVBR_LIB`` força um diretório específico (usado por testes e por instalações
+fora do padrão).
+"""
+
+import os
+import sys
+
+
+def _library_dir():
+    here = os.path.dirname(os.path.realpath(__file__))
+    candidates = [
+        os.environ.get("ADVBR_LIB", ""),
+        os.path.normpath(os.path.join(here, os.pardir, "lib", "advbr-websigner")),
+        os.path.normpath(os.path.join(here, os.pardir, "src")),
+    ]
+    for candidate in candidates:
+        if candidate and os.path.isdir(os.path.join(candidate, "advbr_websigner")):
+            return candidate
+    return None
+
+
+def main():
+    library = _library_dir()
+    if library is None:
+        sys.stderr.write(
+            "advbr-websigner: pacote advbr_websigner não encontrado; "
+            "defina ADVBR_LIB ou reinstale com ./reapply.sh\n"
+        )
+        return 127
+    if library not in sys.path:
+        sys.path.insert(0, library)
+    from advbr_websigner.cli import main as cli_main
+
+    return cli_main()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

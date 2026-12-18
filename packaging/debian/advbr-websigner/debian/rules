@@ -1,0 +1,63 @@
+#!/usr/bin/make -f
+# rules do advbr-websigner (Debian) — espelha o PKGBUILD do Arch:
+# check() -> override_dh_auto_test; package() -> override_dh_auto_install.
+
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPYCACHEPREFIX=/tmp/advbr-websigner-pyc
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Nada a compilar: código é Python stdlib. Checagem de sintaxe com
+	# cache fora da árvore (nunca __pycache__ versionado ou no pacote).
+	python3 -B -m py_compile src/advbr_websigner/*.py bin/advbr-websigner bin/advbrctl
+
+override_dh_auto_test:
+	# A suíte inteira roda aqui como no check() do PKGBUILD (B1): o pacote
+	# não sai se um teste falhar.
+	./scripts/run-tests.sh
+	for script in reapply.sh scripts/*.sh; do bash -n "$$script"; done
+	for manifesto in integrations/firefox/*.json; do \
+		python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$$manifesto"; \
+	done
+
+override_dh_auto_install:
+	install -d debian/advbr-websigner/usr/bin
+	install -m 755 bin/advbr-websigner debian/advbr-websigner/usr/bin/advbr-websigner
+	install -m 755 bin/advbrctl debian/advbr-websigner/usr/bin/advbrctl
+
+	install -d debian/advbr-websigner/usr/lib/advbr-websigner/advbr_websigner
+	install -m 644 src/advbr_websigner/*.py \
+		debian/advbr-websigner/usr/lib/advbr-websigner/advbr_websigner/
+
+	# Manifesto de Native Messaging que o Firefox lê em todo o sistema.
+	install -d debian/advbr-websigner/usr/lib/mozilla/native-messaging-hosts
+	install -m 644 integrations/firefox/br.com.softplan.webpki.json \
+		debian/advbr-websigner/usr/lib/mozilla/native-messaging-hosts/
+
+	# Unidades de usuário (socket activation). Não são habilitadas sozinhas.
+	install -d debian/advbr-websigner/usr/lib/systemd/user
+	install -m 644 integrations/systemd/advbr-websigner.socket \
+		integrations/systemd/advbr-websigner.service \
+		debian/advbr-websigner/usr/lib/systemd/user/
+
+	# Exemplos: NADA aqui é ativado pela instalação.
+	install -d debian/advbr-websigner/usr/share/advbr-websigner/examples
+	install -m 644 integrations/pkcs11/advbr-safesign.module \
+		integrations/pkcs11/advbr-safesign-user.module \
+		debian/advbr-websigner/usr/share/advbr-websigner/examples/
+	install -m 644 integrations/umbriel/window-rule.toml \
+		debian/advbr-websigner/usr/share/advbr-websigner/examples/umbriel-window-rule.toml
+
+	install -d debian/advbr-websigner/usr/share/doc/advbr-websigner
+	install -m 644 README.md SECURITY.md docs/*.md AGENTS.md \
+		debian/advbr-websigner/usr/share/doc/advbr-websigner/
+	install -m 644 NOTICE debian/advbr-websigner/usr/share/doc/advbr-websigner/NOTICE
+
+override_dh_installsystemduser:
+	# Paridade com o PKGBUILD: as unidades de usuário NÃO são habilitadas
+	# pela instalação; quem ativa é o usuário ou o reapply.sh.
+
+override_dh_strip:
+	# Paridade com options=(!strip) do PKGBUILD.

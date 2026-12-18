@@ -1,0 +1,14 @@
+# SafeSign (libaetpkss.so) nativo no p11-kit do host.
+#
+# A biblioteca é um arquivo comum do sistema e suas dependências
+# (libgdbm_compat.so.4, libcrypto.so.3, libpcsclite.so.1, libstdc++.so.6,
+# libgcc_s.so.1, libc.so.6) resolvem no host — verificado com `readelf -d` e
+# `ldconfig -p`.
+#
+# `critical: no` porque, com mais de um driver instalado, um deles recusar o
+# cartão é o caso comum e não pode derrubar os outros.
+#
+# `disable-in` mantém o Brave Origin fora da integração, como no arranjo atual.
+module: /usr/lib/advbr/safesign/libaetpkss.so
+critical: no
+disable-in: gsd-smartcard, gnome-software, gvfsd-http, csd-smartcard, gnome-shell, gnome-keyring-daemon, brave, brave-browser, brave-origin

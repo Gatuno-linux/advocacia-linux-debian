@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+# rules do advbr-native (Debian) — metapacote vazio, como o PKGBUILD Arch.
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	# Pacote vazio por natureza: existe para instalar os quatro juntos. O
+	# NOTICE entra em /usr/share/doc porque a licença é LicenseRef-*.
+	install -D -m 644 NOTICE \
+		debian/advbr-native/usr/share/doc/advbr-native/NOTICE

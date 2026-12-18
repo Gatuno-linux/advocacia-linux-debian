@@ -1,0 +1,27 @@
+Source: advbr-websigner
+Section: utils
+Priority: optional
+Maintainer: Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), python3 (>= 3.11)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/Gatuno-linux/advbr-websigner
+
+Package: advbr-websigner
+Architecture: all
+Depends: ${misc:Depends}, python3 (>= 3.11), xwayland, libx11-6, binutils
+Recommends: p11-kit, ccid, pcscd, xauth
+Description: Host de Native Messaging para o Softplan Web Signer (AdvBr) no Debian
+ Ponte local entre o Firefox e os assinadores digitais Softplan Web Signer /
+ Lacuna WebPKI e Certisign Web Signer, com caminho nativo no Debian
+ (Xwayland dedicado + mini-WM Xlib).
+ .
+ Conteúdo é Python stdlib + JSON + shell: nenhum ELF próprio, por isso
+ "Architecture: all". Os componentes proprietários (SafeSign, Softplan/Lacuna
+ e Certisign) NÃO são redistribuídos: vêm dos pacotes advbr-safesign,
+ advbr-softplan e advbr-certisign, montados localmente a partir do instalador
+ oficial do AdvBr.
+ .
+ Dependências mapeadas do Arch: xorg-xwayland->xwayland, libx11->libx11-6,
+ pcsclite->pcscd, xorg-xauth->xauth. "umbriel" não existe no Debian: o
+ controle de janela usa o fallback documentado em docs/debian.md.

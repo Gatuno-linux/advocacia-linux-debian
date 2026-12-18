@@ -1,0 +1,9 @@
+{
+  "name": "certisign",
+  "vendor": "Certisign",
+  "version": null,
+  "executable": "/usr/lib/certisign-websigner/cswebsigner",
+  "resources": "/opt/certisign-websigner/res",
+  "protocol": "certisign-pki-connector",
+  "license": "proprietary-vendor"
+}

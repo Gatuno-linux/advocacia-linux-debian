@@ -1,0 +1,7 @@
+advbr-native (1-1) unstable; urgency=medium
+
+  * Metapacote Debian inicial, baseado no advbr-native 1-3 do Arch.
+  * Adicionado pcscd às dependências (no Debian o daemon PC/SC é separado
+    da lib; no Arch pcsclite fornecia ambos).
+
+ -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

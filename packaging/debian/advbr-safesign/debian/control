@@ -1,0 +1,18 @@
+Source: advbr-safesign
+Section: utils
+Priority: optional
+Maintainer: Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: advbr-safesign
+Architecture: amd64
+Depends: ${misc:Depends}, libc6, libgdbm6, libssl3, libpcsclite1, libgcc-s1
+Recommends: p11-kit
+Description: SafeSign (libaetpkss.so) do fornecedor empacotado localmente para o p11-kit do Debian
+ Componente proprietário empacotado localmente a partir de cópia obtida pelo
+ instalador oficial do AdvBr. NÃO é redistribuído pelo projeto.
+ .
+ Dependências mapeadas do Arch: glibc->libc6, gdbm->libgdbm6,
+ libcrypto.so=3-64->libssl3, pcsclite->libpcsclite1, gcc-libs->libgcc-s1.

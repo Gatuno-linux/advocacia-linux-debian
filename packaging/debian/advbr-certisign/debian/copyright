@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: advbr-certisign
+Source: payload local do fornecedor, não redistribuído
+
+Files: *
+Copyright: 2026 Certisign (proprietário)
+License: LicenseRef-Proprietary-Vendor
+ Componente proprietário. Ver NOTICE instalado em
+ /usr/share/doc/advbr-certisign/NOTICE.

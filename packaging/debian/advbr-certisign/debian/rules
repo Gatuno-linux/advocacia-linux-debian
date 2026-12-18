@@ -1,0 +1,45 @@
+#!/usr/bin/make -f
+# rules do advbr-certisign (Debian) — espelha o package() do PKGBUILD Arch.
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -D -m 644 br.com.certisign.websigner.json \
+		debian/advbr-certisign/usr/lib/mozilla/native-messaging-hosts/br.com.certisign.websigner.json
+	install -D -m 755 cswebsigner \
+		debian/advbr-certisign/usr/lib/certisign-websigner/cswebsigner
+	install -D -m 644 auth.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/auth.glade
+	install -D -m 644 cert.png \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/cert.png
+	install -D -m 644 dir_chooser.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/dir_chooser.glade
+	install -D -m 644 file_chooser.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/file_chooser.glade
+	install -D -m 644 p12import.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/p12import.glade
+	install -D -m 644 pin.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/pin.glade
+	install -D -m 644 set_password.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/set_password.glade
+	install -D -m 644 successbox.glade \
+		debian/advbr-certisign/usr/lib/certisign-websigner/res/successbox.glade
+	install -d debian/advbr-certisign/opt
+	ln -s ../usr/lib/certisign-websigner \
+		debian/advbr-certisign/opt/certisign-websigner
+	install -D -m 644 component.json \
+		debian/advbr-certisign/usr/lib/advbr/components/certisign/component.json
+	install -D -m 755 advbr-certisign \
+		debian/advbr-certisign/usr/bin/advbr-certisign
+	install -D -m 644 NOTICE \
+		debian/advbr-certisign/usr/share/doc/advbr-certisign/NOTICE
+
+override_dh_strip:
+	# Paridade com options=(!strip): o binário do fornecedor não é modificado.
+
+override_dh_shlibdeps:
+	# Binário proprietário; dependências declaradas à mão no control.
+
+override_dh_makeshlibs:
+	# Idem: nada de gerar shlibs para o cswebsigner.

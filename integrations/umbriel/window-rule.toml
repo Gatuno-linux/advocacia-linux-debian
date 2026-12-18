@@ -1,0 +1,26 @@
+# Regra de janela para o Xwayland dedicado do advbr-websigner (Umbriel/Noctalia).
+#
+# Esta regra JÁ existe em ~/.config/umbriel/config.toml e não deve ser duplicada:
+# o arquivo aqui é a referência de qual trecho é dependência do projeto, para
+# reinstalação e para auditoria. Nada é aplicado automaticamente.
+#
+# O título é definido pelo próprio Xwayland ("Xwayland on :<display>"), e o
+# app_id é o que o Umbriel reporta em `umbriel subscribe windows` — verificado
+# nesta estação: app_id "org.freedesktop.Xwayland", title "Xwayland on :79".
+#
+# Sem `default_floating` a janela entra em mosaico e o diálogo de PIN fica
+# espremido na coluna; sem o tamanho fixo, o cliente Avalonia (que se desenha
+# grande) aparece cortado.
+#
+# [[window_rule]]
+# match.app_id = "^org[.]freedesktop[.]Xwayland$"
+# match.title = "^Xwayland on :7[0-9]$"
+# default_floating = true
+# default_floating_size_px = { width = 340, height = 170 }
+#
+# Opcional: declarar um scratchpad dedicado para a janela não disputar o
+# scratchpad "default" do usuário. Sem esta declaração o daemon usa o
+# "default" (e detecta quando outra janela compartilha o mesmo scratchpad).
+#
+# [scratchpad.advbr-websigner]
+# windows = []

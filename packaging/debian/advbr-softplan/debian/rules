@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+# rules do advbr-softplan (Debian) — espelha o package() do PKGBUILD Arch.
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -D -m 755 websigner \
+		debian/advbr-softplan/usr/lib/advbr/components/websigner/bin/websigner
+	install -D -m 644 component.json \
+		debian/advbr-softplan/usr/lib/advbr/components/websigner/component.json
+	install -D -m 644 NOTICE \
+		debian/advbr-softplan/usr/share/doc/advbr-softplan/NOTICE
+	install -d debian/advbr-softplan/usr/share/doc/advbr-softplan
+	install -m 644 components.md \
+		debian/advbr-softplan/usr/share/doc/advbr-softplan/
+
+override_dh_strip:
+	# Paridade com options=(!strip): o binário do fornecedor não é modificado.
+
+override_dh_shlibdeps:
+	# Binário proprietário; dependências declaradas à mão no control.
+
+override_dh_makeshlibs:
+	# Idem: nada de gerar shlibs para o websigner.

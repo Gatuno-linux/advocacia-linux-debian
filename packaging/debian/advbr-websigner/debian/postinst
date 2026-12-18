@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        echo 'Verifique advbrctl doctor e advbrctl check-native.'
+        echo 'Manifestos do usuário podem prevalecer. Consulte docs/migration.md antes de trocar o destino.'
+        echo 'Nota Debian: advbrctl check-packages ainda exige pacman (portabilidade pendente, ver docs/debian.md).'
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

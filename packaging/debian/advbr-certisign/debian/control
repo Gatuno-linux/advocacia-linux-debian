@@ -1,0 +1,16 @@
+Source: advbr-certisign
+Section: utils
+Priority: optional
+Maintainer: Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: advbr-certisign
+Architecture: amd64
+Depends: ${misc:Depends}, libc6, libglib2.0-0, python3, libgtk-3-0, advbr-websigner (>= 2.1.0)
+Description: Certisign Web Signer (componente do fornecedor) empacotado localmente em /opt
+ Componente proprietário empacotado localmente. NÃO é redistribuído.
+ .
+ Dependências mapeadas do Arch: glibc->libc6, glib2->libglib2.0-0,
+ python->python3, gtk3->libgtk-3-0.

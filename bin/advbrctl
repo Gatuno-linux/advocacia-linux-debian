@@ -1,0 +1,43 @@
+#!/usr/bin/python3 -I
+"""Lançador do ``advbrctl`` (diagnóstico do advbr-websigner).
+
+Mesma regra de localização do lançador principal: procura o pacote em
+``ADVBR_LIB``, ``../lib/advbr-websigner`` e ``../src``.
+"""
+
+import os
+import sys
+
+
+def _library_dir():
+    if os.geteuid() == 0:
+        return "/usr/lib/advbr-websigner"
+    here = os.path.dirname(os.path.realpath(__file__))
+    candidates = [
+        os.environ.get("ADVBR_LIB", ""),
+        os.path.normpath(os.path.join(here, os.pardir, "lib", "advbr-websigner")),
+        os.path.normpath(os.path.join(here, os.pardir, "src")),
+    ]
+    for candidate in candidates:
+        if candidate and os.path.isdir(os.path.join(candidate, "advbr_websigner")):
+            return candidate
+    return None
+
+
+def main():
+    library = _library_dir()
+    if library is None:
+        sys.stderr.write(
+            "advbrctl: pacote advbr_websigner não encontrado; "
+            "defina ADVBR_LIB ou reinstale com ./reapply.sh\n"
+        )
+        return 127
+    if library not in sys.path:
+        sys.path.insert(0, library)
+    from advbr_websigner.ctl import main as ctl_main
+
+    return ctl_main()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

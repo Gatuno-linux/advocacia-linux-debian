@@ -1,0 +1,16 @@
+Source: advbr-native
+Section: utils
+Priority: optional
+Maintainer: Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: advbr-native
+Architecture: all
+Depends: ${misc:Depends}, advbr-websigner (>= 2.1.0), advbr-safesign (>= 20261203), advbr-softplan (>= 20261203), advbr-certisign (>= 20261203), p11-kit, ccid, pcscd, firefox-esr | firefox
+Description: Metapacote: advbr-websigner + componentes nativos (SafeSign, Softplan, Certisign)
+ Pacote vazio por natureza: existe para instalar os quatro juntos no Debian.
+ .
+ Diferença em relação ao metapacote Arch: inclui pcscd, pois no Debian o
+ daemon PC/SC é pacote separado da biblioteca (libpcsclite1).

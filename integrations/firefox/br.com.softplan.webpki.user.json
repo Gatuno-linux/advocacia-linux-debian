@@ -1,0 +1,10 @@
+{
+  "name": "br.com.softplan.webpki",
+  "description": "PKI Connector",
+  "path": "__HOME__/.local/bin/advbr-websigner",
+  "type": "stdio",
+  "allowed_extensions": [
+    "websigner@softplan_com_br",
+    "websigner@softplan.com.br"
+  ]
+}

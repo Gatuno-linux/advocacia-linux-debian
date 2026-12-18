@@ -1,0 +1,18 @@
+NOTICE — estado de licenciamento
+
+Este repositório não declara licença. O código foi escrito para esta estação e
+a titularidade ainda não foi formalizada pelo autor; atribuir GPL, MIT ou
+qualquer outra licença sem essa definição seria inventar informação.
+
+O que se aplica hoje:
+
+- este projeto: licença **indeterminada**, uso privado pelo autor;
+- componentes de terceiros que ele executa, mas **não redistribui**: SafeSign
+  (A.E.T. Europe B.V.), Softplan/Lacuna WebPKI e Certisign Web Signer, cada um
+  sob os termos do próprio fabricante e obtidos pelo instalador oficial do
+  aplicativo AdvBr (GPL-3.0-only);
+- nenhum binário proprietário é versionado, empacotado ou distribuído por este
+  projeto. O pacote Arch `advbr-websigner` contém apenas código próprio.
+
+Antes de qualquer publicação, defina a licença do código próprio e revise os
+termos de redistribuição de cada componente em docs/architecture.md.

@@ -1,0 +1,10 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: advbr-safesign
+Source: payload local do fornecedor, não redistribuído
+
+Files: *
+Copyright: 2026 fornecedor do SafeSign (proprietário)
+License: LicenseRef-Proprietary-Vendor
+ Componente proprietário. Ver NOTICE instalado em
+ /usr/share/doc/advbr-safesign/NOTICE. O binário NÃO é redistribuído por
+ este projeto: o pacote é montado localmente a partir do instalador oficial.

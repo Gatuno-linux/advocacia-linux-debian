@@ -1,0 +1,51 @@
+# Bytecode e caches Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ambientes virtuais e artefatos de build
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Empacotamento Debian
+# As árvores de build ficam FORA do repo (dest de scripts/prepare-debian.py,
+# ex.: ~/advocacia-build); estes padrões cobrem artefatos soltos.
+*.deb
+*.dsc
+*.build
+*.buildinfo
+*.changes
+*.orig.tar.*
+.debhelper/
+debhelper-build-stamp
+/build/
+
+# Artefatos locais de teste e diagnóstico
+/tmp/
+*.log
+*.sock
+.coverage
+htmlcov/
+
+# Binários proprietários NUNCA versionados (SafeSign, Softplan, Certisign)
+/components/
+# Payload local do fornecedor, preparado por scripts/stage-vendor.sh
+vendor/
+*.so
+*.exe
+*.msi
+*.dll
+
+# Editores / sistema
+.DS_Store
+*~
+.swp
+
+# Referência preservada localmente (não versionada: contém cópia de binário instalado)
+/reference/installed/

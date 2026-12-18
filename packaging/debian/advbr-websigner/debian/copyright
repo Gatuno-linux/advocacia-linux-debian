@@ -1,0 +1,16 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: advbr-websigner
+Source: projeto local, não publicado
+
+Files: *
+Copyright: 2026 Gatuno-linux
+License: LicenseRef-Undetermined
+ A licença do código próprio está indeterminada — a mesma situação declarada
+ no empacotamento Arch (LicenseRef-Undetermined). Este arquivo existe para
+ satisfazer a política do Debian; o texto de referência é o NOTICE na raiz do
+ projeto, instalado em /usr/share/doc/advbr-websigner/NOTICE.
+
+Files: debian/*
+Copyright: 2026 Gatuno-linux
+License: LicenseRef-Undetermined
+ Empacotamento Debian local, sob as mesmas condições indeterminadas do código.

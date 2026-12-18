@@ -1,0 +1,20 @@
+Source: advbr-softplan
+Section: utils
+Priority: optional
+Maintainer: Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: advbr-softplan
+Architecture: amd64
+Depends: ${misc:Depends}, libc6, zlib1g, libssl3, libx11-6, libfontconfig1, libfreetype6, libgcc-s1
+Description: Softplan Web Signer / Lacuna WebPKI (componente do fornecedor) empacotado localmente
+ Componente proprietário empacotado localmente. NÃO é redistribuído.
+ .
+ Dependências mapeadas do Arch: glibc->libc6, zlib->zlib1g, openssl->libssl3,
+ libx11->libx11-6, fontconfig->libfontconfig1, freetype2->libfreetype6,
+ gcc-libs->libgcc-s1.
+ .
+ No Debian, o .NET 8 embutido também exige DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+ e DOTNET_BUNDLE_EXTRACT_BASE_DIR gravável (ver docs/debian.md).

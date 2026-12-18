@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: advbr-native
+Source: projeto local, não publicado
+
+Files: *
+Copyright: 2026 Gatuno-linux
+License: LicenseRef-Proprietary-Vendor
+ Metapacote local. Ver NOTICE instalado em /usr/share/doc/advbr-native/NOTICE.
