@@ -23,4 +23,5 @@ advbr-websigner (2.1.0-1) unstable; urgency=medium
     subdiretório docs/, sem AGENTS.md) para os links relativos resolverem no
     pacote; postinst com o caminho correto; Homepage aponta para o fork;
     código próprio sob MIT (LICENSE + debian/copyright); NOTICE reescrito.
+
  -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

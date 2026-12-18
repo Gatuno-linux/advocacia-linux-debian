@@ -1,5 +1,6 @@
 # OpenSC desligado no host, como no arranjo atual: o token GD StarSign CUT
 # (1059:0017) é atendido exclusivamente pelo SafeSign. Registrar os dois faria
 # o mesmo cartão aparecer duas vezes e disputar o leitor.
-module: /usr/lib/opensc-pkcs11.so
+# Caminho multiarch Debian/Ubuntu (no Arch seria /usr/lib/opensc-pkcs11.so).
+module: /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so
 enable-in: none

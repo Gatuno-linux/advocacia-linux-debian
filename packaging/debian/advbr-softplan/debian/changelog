@@ -7,4 +7,5 @@ advbr-softplan (20261203-1) unstable; urgency=medium
   * Revisão pré-publicação: adicionado libstdc++6 (DT_NEEDED real do
     binário; gcc-libs do Arch fornecia libgcc_s E libstdc++) e alternativa
     libssl3t64. NOTICE reescrito (MIT no fork); SHA256SUMS regerado.
+
  -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

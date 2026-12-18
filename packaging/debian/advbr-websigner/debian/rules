@@ -3,7 +3,7 @@
 # check() -> override_dh_auto_test; package() -> override_dh_auto_install.
 
 export PYTHONDONTWRITEBYTECODE=1
-export PYTHONPYCACHEPREFIX=/tmp/advbr-websigner-pyc
+export PYTHONPYCACHEPREFIX ?= $(if $(TMPDIR),$(TMPDIR),/tmp)/advbr-websigner-pyc-$(shell id -u)
 
 %:
 	dh $@

@@ -205,6 +205,6 @@ ao mantenedor do projeto original regenerar os `.SRCINFO`.
 
 Código próprio sob **MIT License** (LICENSE na raiz; `debian/copyright` dos
 pacotes `advbr-websigner` e `advbr-native`), definida pelo autor em
-2026-12-18 na publicação do fork. Os componentes proprietário continuam **sem
+2026-12-18 na publicação do fork. Os componentes proprietários continuam **sem
 redistribuição**: não estão no Git e são empacotados apenas localmente
 (`vendor/` + pacotes gerados na máquina do usuário). Ver `NOTICE`.

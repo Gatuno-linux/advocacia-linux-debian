@@ -7,4 +7,5 @@ advbr-native (1-1) unstable; urgency=medium
   * Revisão pré-publicação: debian/copyright do metapacote agora sob MIT
     (código próprio; antes estava LicenseRef-Proprietary-Vendor por engano).
     NOTICE reescrito; SHA256SUMS regerado.
+
  -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400

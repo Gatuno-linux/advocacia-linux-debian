@@ -13,4 +13,5 @@ advbr-safesign (20261203-1) unstable; urgency=medium
     fornecia libgcc_s E libstdc++) e libc6 (>= 2.38) — a maior GLIBC exigida
     medida é 2.38; Debian 12/Ubuntu 22.04 ficam de fora. libssl3 ganhou a
     alternativa libssl3t64. NOTICE reescrito (MIT no fork); SHA256SUMS regerado.
+
  -- Gatuno-linux <354244112+Gatuno-linux@users.noreply.github.com>  Fri, 18 Dec 2026 13:30:00 -0400
